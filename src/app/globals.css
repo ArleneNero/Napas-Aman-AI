@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+:root {
+  --blue-canvas: #F3F8FD;
+  --blue-surface: #FFFFFF;
+  --blue-border: #D2E3F4;
+  --blue-ocean: #DFEEF9;
+  --blue-ocean-grid: #CBE0F2;
+  --blue-land-other: #EBF3FA;
+  --blue-land-id: #F8FBFF;
+  --blue-coast: #7DA8D4;
+  --blue-text-primary: #0F294A;
+  --blue-text-secondary: #3E5C7E;
+  --blue-text-muted: #607D9E;
+  --blue-accent: #1D4E89;
+  --blue-accent-hover: #163C6B;
+
+  /* Kategori PM2.5 (Soft Blue -> Deep Blue ONLY) */
+  --cat-baik-bg: #DCEEFF;
+  --cat-baik-border: #8FC2F2;
+  --cat-baik-text: #1B4978;
+
+  --cat-sedang-bg: #93C5FD;
+  --cat-sedang-border: #3B82F6;
+  --cat-sedang-text: #14336B;
+
+  --cat-tidak-sehat-bg: #2563EB;
+  --cat-tidak-sehat-border: #1D4ED8;
+  --cat-tidak-sehat-text: #FFFFFF;
+
+  --cat-sangat-bg: #102A63;
+  --cat-sangat-border: #0A1D47;
+  --cat-sangat-text: #FFFFFF;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--blue-canvas);
+  color: var(--blue-text-primary);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Map styling */
+#map-viewport {
+  background: radial-gradient(circle at 50% 45%, #E7F2FC 0%, #D9EAF8 100%);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+#map-viewport:active {
+  cursor: grabbing;
+}
+
+.city-marker {
+  cursor: pointer;
+}
+
+.city-marker .marker-pill {
+  transition: filter 0.15s ease;
+}
+
+.city-marker:hover .marker-pill {
+  filter: drop-shadow(0 3px 6px rgba(16, 42, 99, 0.28));
+}
+
+@keyframes pulseRing {
+  0% {
+    r: 14;
+    opacity: 0.7;
+  }
+  100% {
+    r: 26;
+    opacity: 0;
+  }
+}
+
+.selected-pulse {
+  animation: pulseRing 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Subtle scrollbar for chat */
+.chat-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.chat-scroll::-webkit-scrollbar-track {
+  background: #EFF6FC;
+}
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: #B8D4EE;
+  border-radius: 999px;
+}
