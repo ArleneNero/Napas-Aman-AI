@@ -1,8 +1,36 @@
-# NapasAman
+# NapasAman AI
 
-NapasAman adalah aplikasi web pemantauan kualitas udara Indonesia berbasis data PM2.5 secara langsung, dilengkapi peta interaktif, pencarian kota/kabupaten, ringkasan nasional, serta asisten tanya jawab untuk menilai keamanan aktivitas luar ruangan.
+NapasAman AI adalah sistem pendukung keputusan kualitas udara untuk masyarakat Indonesia. Pengguna dapat menanyakan keamanan aktivitas luar ruangan berdasarkan lokasi, kondisi, aktivitas, dan durasi, lalu menerima rekomendasi berbahasa awam.
 
-## Menjalankan Secara Lokal
+Proyek ini merupakan capstone project pada program IBM SkillsBuild x Universitas Budi Luhur. Capstone ini menerapkan Langflow, Retrieval-Augmented Generation (RAG), data kualitas udara, dan web pendukung untuk menghasilkan rekomendasi aktivitas luar ruangan yang terverifikasi.
+
+## Identitas
+
+Muhammad Ariefsyah  
+Universitas Budi Luhur
+
+## Arsitektur
+
+- Web pendukung di-deploy di Vercel.
+- Langflow berjalan di VM dan diakses web melalui API dari sisi server.
+- Flow 1 melakukan ingestion dokumen RAG ke vector database.
+- Flow 2 menangani guardrail, ekstraksi profil, resolusi lokasi, data kualitas udara, penilaian risiko deterministik, retrieval dokumen, penyusunan jawaban, dan validasi jawaban.
+- Model bahasa pada Flow 2: `deepseek-v4.1-flash-1214`.
+
+## Struktur Repository
+
+- `src/` berisi aplikasi web.
+- `langflow/` berisi export Flow 1 Ingestion RAG dan Flow 2 Utama Chat dalam format JSON tanpa API key.
+- `dokumen-rag/` berisi empat dokumen yang diingest pada Flow 1.
+
+## Dokumen RAG
+
+1. Peraturan Menteri Lingkungan Hidup dan Kehutanan Nomor P.14 Tahun 2020 tentang Indeks Standar Pencemar Udara.
+2. Peraturan BMKG Nomor 6 Tahun 2023 tentang Peringatan Dini Kualitas Udara Ekstrem.
+3. WHO Global Air Quality Guidelines 2021.
+4. Peraturan Pemerintah Nomor 22 Tahun 2021 Lampiran VII dan pasal terpilih.
+
+## Menjalankan Web Secara Lokal
 
 1. Pasang dependensi:
 
@@ -16,8 +44,7 @@ NapasAman adalah aplikasi web pemantauan kualitas udara Indonesia berbasis data 
    cp .env.example .env.local
    ```
 
-3. Isi nilai environment variable yang diperlukan pada `.env.local`.
-
+3. Isi environment variable server pada `.env.local`.
 4. Jalankan server pengembangan:
 
    ```bash
@@ -28,30 +55,21 @@ NapasAman adalah aplikasi web pemantauan kualitas udara Indonesia berbasis data 
 
 ## Environment Variable
 
-Seluruh variabel berikut bersifat rahasia/konfigurasi server dan hanya dibaca di sisi server untuk menghubungkan fitur asisten **Tanya NapasAman**:
+Variabel berikut hanya dibaca di sisi server untuk menghubungkan web dengan Langflow:
 
-- `LANGFLOW_BASE_URL` — URL dasar layanan Langflow
-- `LANGFLOW_FLOW_ID` — ID flow asisten NapasAman
-- `LANGFLOW_API_KEY` — Kunci API untuk autentikasi ke Langflow
+- `LANGFLOW_BASE_URL` adalah URL dasar layanan Langflow.
+- `LANGFLOW_FLOW_ID` adalah ID Flow 2 Utama Chat.
+- `LANGFLOW_API_KEY` adalah API key Langflow milik pengguna.
 
-Jangan pernah memasukkan nilai rahasia ke dalam repositori atau berkas `.env.example`.
+Jangan memasukkan nilai rahasia ke repository atau berkas `.env.example`. Export JSON Langflow di repository ini tidak menyertakan API key; pengguna wajib memasukkan kredensial miliknya sendiri pada komponen yang membutuhkannya sebelum flow dijalankan.
 
 ## Pengujian dan Build
 
-- Menjalankan unit test:
+```bash
+npm test
+npm run build
+```
 
-  ```bash
-  npm test
-  ```
+## Deploy
 
-- Membangun aplikasi untuk produksi:
-
-  ```bash
-  npm run build
-  ```
-
-## Deploy ke Vercel
-
-1. Hubungkan repositori proyek ke dashboard Vercel.
-2. Pada menu **Project Settings → Environment Variables**, tambahkan `LANGFLOW_BASE_URL`, `LANGFLOW_FLOW_ID`, dan `LANGFLOW_API_KEY` sesuai konfigurasi produksi Anda.
-3. Jalankan deployment (Vercel akan otomatis menjalankan `npm run build`).
+Web di-deploy ke Vercel dengan environment variable Langflow diatur pada Project Settings. Langflow tetap berjalan terpisah di VM, sehingga perubahan flow pada VM langsung dipakai web melalui API.
